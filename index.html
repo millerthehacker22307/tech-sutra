@@ -60,6 +60,14 @@ section{padding:56px 0}
 .cat b{display:block;font-size:17px;margin-bottom:4px}
 .cat span{font-size:13px;color:var(--muted)}
 .cat i{font-style:normal;font-size:22px}
+.cat{cursor:pointer;text-align:left;font-family:inherit;color:var(--text)}
+.cat:hover{border-color:var(--accent)}
+.cat.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--text);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+.chip:hover{border-color:var(--accent)}
+.chip.active{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#06121f;border-color:transparent}
+.empty{display:none;text-align:center;color:var(--muted);padding:32px 0;font-size:16px}
 /* ABOUT + NEWSLETTER */
 .split{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
@@ -122,44 +130,52 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px;color:var(--muted);f
         <h2>Today&rsquo;s Top Stories</h2>
         <span>Updated 3 December 2026 &middot; Sources linked on every story</span>
       </div>
+      <div class="filter-bar" id="filter-bar">
+        <button class="chip active" type="button" data-filter="all">All stories</button>
+        <button class="chip" type="button" data-filter="ai">AI</button>
+        <button class="chip" type="button" data-filter="cyber">Cybersecurity</button>
+        <button class="chip" type="button" data-filter="gadgets">Gadgets</button>
+        <button class="chip" type="button" data-filter="startups">Startups</button>
+        <button class="chip" type="button" data-filter="science">Science</button>
+      </div>
       <div class="grid">
 
-        <article class="card">
+        <article class="card" data-cat="ai">
           <span class="tag ai">AI</span>
           <h3>OpenAI launches ChatGPT for Financial Services</h3>
           <p>OpenAI has announced a specialised version of ChatGPT built for banks and financial firms, with financial data, AI reasoning and enterprise controls for research, modelling and client work.</p>
           <div class="meta"><span>Gadgets 360 &middot; 3 Dec 2026</span><a href="https://turbo.gadgets360.com/en/ai/chatgpt-for-financial-services-launched-features-availability-news-12032471" target="_blank" rel="noopener">Read more &rarr;</a></div>
         </article>
 
-        <article class="card">
+        <article class="card" data-cat="cyber">
           <span class="tag cyber">Cybersecurity</span>
           <h3>Foxconn confirms breach as ransomware gang demands $15 million</h3>
           <p>The world&rsquo;s largest electronics manufacturer confirmed some of its servers were compromised after the WhiteArmor group claimed to have stolen 55 GB of data, including employee and supplier records.</p>
           <div class="meta"><span>Neowin &middot; 2 Dec 2026</span><a href="https://www.neowin.net/news/foxconn-discloses-data-breach-after-ransomware-gang-demands-15-million-ransom/" target="_blank" rel="noopener">Read more &rarr;</a></div>
         </article>
 
-        <article class="card">
+        <article class="card" data-cat="ai">
           <span class="tag ai">AI</span>
           <h3>DeepSeek and Tsinghua build self-improving AI models</h3>
           <p>DeepSeek has worked with researchers at Tsinghua University on a way to make AI models better follow human preferences, rewarding more accurate and understandable answers. The models will be released open source.</p>
           <div class="meta"><span>Gadgets 360 &middot; 3 Dec 2026</span><a href="https://turbo.gadgets360.com/en/ai/deepseek-tsinghua-self-improving-ai-models-8106292" target="_blank" rel="noopener">Read more &rarr;</a></div>
         </article>
 
-        <article class="card">
+        <article class="card" data-cat="gadgets">
           <span class="tag gadgets">Gadgets</span>
           <h3>Vivo X500 series goes on sale in India</h3>
           <p>Vivo&rsquo;s new X500, X500 Pro and X500 Pro Max, launched in India on 26 November, went on open sale on 3 December — leading a busy month of flagship phone launches in the country.</p>
           <div class="meta"><span>GizBot &middot; 3 Dec 2026</span><a href="https://www.gizbot.com/mobile/news/upcoming-phones-in-india-december-2026-motorola-signature-27-iqoo-16-xiaomi-18-pro-129995.html" target="_blank" rel="noopener">Read more &rarr;</a></div>
         </article>
 
-        <article class="card">
+        <article class="card" data-cat="startups">
           <span class="tag startups">Startups</span>
           <h3>India is now OpenAI&rsquo;s second-largest market, says Sam Altman</h3>
           <p>OpenAI CEO Sam Altman said India now has the second-largest number of OpenAI users in the world, after meeting India&rsquo;s IT Minister to discuss plans for a low-cost AI ecosystem.</p>
           <div class="meta"><span>Gadgets 360 &middot; 3 Dec 2026</span><a href="https://turbo.gadgets360.com/en/ai/india-openai-second-largest-market-ceo-sam-altman-7646123" target="_blank" rel="noopener">Read more &rarr;</a></div>
         </article>
 
-        <article class="card">
+        <article class="card" data-cat="gadgets">
           <span class="tag gadgets">Gadgets</span>
           <h3>Lava Bold N4 5G and Bold N4 Pro to launch in India on 9 December</h3>
           <p>Indian smartphone maker Lava has announced its Bold N4 5G and Bold N4 Pro 4G for 9 December, with big batteries, a 6.75-inch display and a sub-Rs. 15,000 price for the 5G model.</p>
@@ -167,6 +183,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px;color:var(--muted);f
         </article>
 
       </div>
+      <p class="empty" id="empty-msg">No stories in this category today — check back tomorrow.</p>
     </div>
   </section>
 
@@ -174,11 +191,11 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px;color:var(--muted);f
     <div class="wrap">
       <div class="sec-head"><h2>Categories</h2><span>Pick a lane, stay updated</span></div>
       <div class="cats">
-        <div class="cat"><i>&#129302;</i><b>AI</b><span>Models, tools &amp; research</span></div>
-        <div class="cat"><i>&#128737;</i><b>Cybersecurity</b><span>Breaches, fixes &amp; safety</span></div>
-        <div class="cat"><i>&#128241;</i><b>Gadgets</b><span>Phones, laptops &amp; wearables</span></div>
-        <div class="cat"><i>&#128640;</i><b>Startups</b><span>Funding, launches &amp; founders</span></div>
-        <div class="cat"><i>&#128300;</i><b>Science</b><span>Space, quantum &amp; discovery</span></div>
+        <button class="cat" type="button" data-filter="ai"><i>&#129302;</i><b>AI</b><span>Models, tools &amp; research</span></button>
+        <button class="cat" type="button" data-filter="cyber"><i>&#128737;</i><b>Cybersecurity</b><span>Breaches, fixes &amp; safety</span></button>
+        <button class="cat" type="button" data-filter="gadgets"><i>&#128241;</i><b>Gadgets</b><span>Phones, laptops &amp; wearables</span></button>
+        <button class="cat" type="button" data-filter="startups"><i>&#128640;</i><b>Startups</b><span>Funding, launches &amp; founders</span></button>
+        <button class="cat" type="button" data-filter="science"><i>&#128300;</i><b>Science</b><span>Space, quantum &amp; discovery</span></button>
       </div>
     </div>
   </section>
@@ -216,6 +233,30 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px;color:var(--muted);f
     </div>
   </div>
 </footer>
+
+<script>
+(function(){
+  var cards=document.querySelectorAll('#stories .card');
+  var empty=document.getElementById('empty-msg');
+  var controls=document.querySelectorAll('[data-filter]');
+  function apply(filter){
+    var shown=0;
+    cards.forEach(function(c){
+      var ok=filter==='all'||c.getAttribute('data-cat')===filter;
+      c.style.display=ok?'':'none';
+      if(ok)shown++;
+    });
+    empty.style.display=shown?'none':'block';
+    controls.forEach(function(el){el.classList.toggle('active',el.getAttribute('data-filter')===filter);});
+  }
+  controls.forEach(function(el){
+    el.addEventListener('click',function(){
+      apply(el.getAttribute('data-filter'));
+      document.getElementById('stories').scrollIntoView({behavior:'smooth'});
+    });
+  });
+})();
+</script>
 
 </body>
 </html>
