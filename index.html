@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech Sutra — Tech news, decoded daily.</title>
+<meta name="description" content="Tech Sutra — daily tech news in simple language. AI, cybersecurity, gadgets, startups and science, decoded every day.">
+<style>
+:root{
+  --bg:#070b16; --bg2:#0d1322; --card:#111a2e; --line:#1e2a45;
+  --text:#e8eefc; --muted:#9aa8c7; --accent:#22d3ee; --accent2:#a78bfa;
+  --chip:#16213a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* NAV */
+header{position:sticky;top:0;z-index:50;background:rgba(7,11,22,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;letter-spacing:.4px}
+.logo svg{flex:none}
+.logo b{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav-links{display:flex;gap:28px;font-size:15px;color:var(--muted)}
+.nav-links a:hover{color:var(--accent)}
+.nav-cta{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#06121f;font-weight:700;font-size:14px;padding:9px 18px;border-radius:999px}
+.nav-cta:hover{opacity:.9}
+/* HERO */
+.hero{padding:72px 0 56px;background:radial-gradient(900px 420px at 20% -10%,rgba(34,211,238,.16),transparent 60%),radial-gradient(800px 400px at 85% 0%,rgba(167,139,250,.16),transparent 60%)}
+.hero .date{display:inline-block;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);border:1px solid var(--line);background:var(--chip);padding:6px 14px;border-radius:999px;margin-bottom:20px}
+.hero h1{font-size:clamp(38px,6vw,62px);line-height:1.08;font-weight:800;max-width:760px}
+.hero h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:18px;max-width:640px;margin-top:18px}
+.hero .hero-stats{display:flex;gap:32px;margin-top:32px;flex-wrap:wrap}
+.hero .stat b{font-size:24px;display:block}
+.hero .stat span{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+/* SECTIONS */
+section{padding:56px 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.sec-head h2{font-size:28px;font-weight:800}
+.sec-head span{color:var(--muted);font-size:14px}
+/* CARDS */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;transition:transform .18s ease,border-color .18s ease}
+.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.tag.ai{background:rgba(34,211,238,.14);color:var(--accent)}
+.tag.cyber{background:rgba(248,113,113,.14);color:#f87171}
+.tag.gadgets{background:rgba(167,139,250,.16);color:var(--accent2)}
+.tag.startups{background:rgba(52,211,153,.14);color:#34d399}
+.tag.science{background:rgba(251,191,36,.14);color:#fbbf24}
+.card h3{font-size:19px;line-height:1.35;margin-bottom:10px}
+.card p{color:var(--muted);font-size:15px;flex:1}
+.card .meta{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.card .meta a{color:var(--accent);font-weight:600}
+/* CATEGORIES */
+.cats{display:flex;gap:12px;flex-wrap:wrap}
+.cat{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:18px 20px;flex:1;min-width:150px}
+.cat b{display:block;font-size:17px;margin-bottom:4px}
+.cat span{font-size:13px;color:var(--muted)}
+.cat i{font-style:normal;font-size:22px}
+/* ABOUT + NEWSLETTER */
+.split{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+.panel h2{font-size:24px;margin-bottom:12px}
+.panel p{color:var(--muted);font-size:15px;margin-bottom:10px}
+.news-form{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.news-form input{flex:1;min-width:200px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px 14px;font-size:15px;outline:none}
+.news-form input:focus{border-color:var(--accent)}
+.news-form button{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#06121f;font-weight:700;border:none;border-radius:10px;padding:12px 20px;font-size:15px;cursor:pointer}
+.news-ok{display:none;margin-top:14px;color:#34d399;font-weight:600}
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:36px 0 44px;color:var(--muted);font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.foot b{color:var(--text)}
+.foot a{color:var(--accent)}
+@media(max-width:720px){
+  .nav-links{display:none}
+  .split{grid-template-columns:1fr}
+  .hero{padding:52px 0 40px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="30" height="30" rx="8" fill="#0d1322" stroke="#22d3ee" stroke-width="1.5"/>
+        <path d="M10 22V10l6 7 6-7v12" stroke="#22d3ee" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Tech <b>Sutra</b>
+    </a>
+    <nav class="nav-links">
+      <a href="#stories">Top Stories</a>
+      <a href="#categories">Categories</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="nav-cta" href="#newsletter">Subscribe</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="date">Thursday, 3 December 2026</span>
+      <h1>Tech news, <span>decoded daily.</span></h1>
+      <p>AI, cybersecurity, gadgets, startups and science — the biggest technology stories of the day, explained in simple language. No jargon, no noise.</p>
+      <div class="hero-stats">
+        <div class="stat"><b>5</b><span>Categories</span></div>
+        <div class="stat"><b>Daily</b><span>New stories</span></div>
+        <div class="stat"><b>Simple</b><span>Plain English</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stories">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Today&rsquo;s Top Stories</h2>
+        <span>Updated 3 December 2026 &middot; Sources linked on every story</span>
+      </div>
+      <div class="grid">
+
+        <article class="card">
+          <span class="tag ai">AI</span>
+          <h3>OpenAI launches ChatGPT for Financial Services</h3>
+          <p>OpenAI has announced a specialised version of ChatGPT built for banks and financial firms, with financial data, AI reasoning and enterprise controls for research, modelling and client work.</p>
+          <div class="meta"><span>Gadgets 360 &middot; 3 Dec 2026</span><a href="https://turbo.gadgets360.com/en/ai/chatgpt-for-financial-services-launched-features-availability-news-12032471" target="_blank" rel="noopener">Read more &rarr;</a></div>
+        </article>
+
+        <article class="card">
+          <span class="tag cyber">Cybersecurity</span>
+          <h3>Foxconn confirms breach as ransomware gang demands $15 million</h3>
+          <p>The world&rsquo;s largest electronics manufacturer confirmed some of its servers were compromised after the WhiteArmor group claimed to have stolen 55 GB of data, including employee and supplier records.</p>
+          <div class="meta"><span>Neowin &middot; 2 Dec 2026</span><a href="https://www.neowin.net/news/foxconn-discloses-data-breach-after-ransomware-gang-demands-15-million-ransom/" target="_blank" rel="noopener">Read more &rarr;</a></div>
+        </article>
+
+        <article class="card">
+          <span class="tag ai">AI</span>
+          <h3>DeepSeek and Tsinghua build self-improving AI models</h3>
+          <p>DeepSeek has worked with researchers at Tsinghua University on a way to make AI models better follow human preferences, rewarding more accurate and understandable answers. The models will be released open source.</p>
+          <div class="meta"><span>Gadgets 360 &middot; 3 Dec 2026</span><a href="https://turbo.gadgets360.com/en/ai/deepseek-tsinghua-self-improving-ai-models-8106292" target="_blank" rel="noopener">Read more &rarr;</a></div>
+        </article>
+
+        <article class="card">
+          <span class="tag gadgets">Gadgets</span>
+          <h3>Vivo X500 series goes on sale in India</h3>
+          <p>Vivo&rsquo;s new X500, X500 Pro and X500 Pro Max, launched in India on 26 November, went on open sale on 3 December — leading a busy month of flagship phone launches in the country.</p>
+          <div class="meta"><span>GizBot &middot; 3 Dec 2026</span><a href="https://www.gizbot.com/mobile/news/upcoming-phones-in-india-december-2026-motorola-signature-27-iqoo-16-xiaomi-18-pro-129995.html" target="_blank" rel="noopener">Read more &rarr;</a></div>
+        </article>
+
+        <article class="card">
+          <span class="tag startups">Startups</span>
+          <h3>India is now OpenAI&rsquo;s second-largest market, says Sam Altman</h3>
+          <p>OpenAI CEO Sam Altman said India now has the second-largest number of OpenAI users in the world, after meeting India&rsquo;s IT Minister to discuss plans for a low-cost AI ecosystem.</p>
+          <div class="meta"><span>Gadgets 360 &middot; 3 Dec 2026</span><a href="https://turbo.gadgets360.com/en/ai/india-openai-second-largest-market-ceo-sam-altman-7646123" target="_blank" rel="noopener">Read more &rarr;</a></div>
+        </article>
+
+        <article class="card">
+          <span class="tag gadgets">Gadgets</span>
+          <h3>Lava Bold N4 5G and Bold N4 Pro to launch in India on 9 December</h3>
+          <p>Indian smartphone maker Lava has announced its Bold N4 5G and Bold N4 Pro 4G for 9 December, with big batteries, a 6.75-inch display and a sub-Rs. 15,000 price for the 5G model.</p>
+          <div class="meta"><span>Gadgets 360 &middot; 3 Dec 2026</span><a href="https://www.gadgets360.com/mobiles/news/lava-bond-n4-5g-pro-shark-3-virat-v2-power-india-launch-date-announced-design-availability-specifications-features-12411513" target="_blank" rel="noopener">Read more &rarr;</a></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="categories">
+    <div class="wrap">
+      <div class="sec-head"><h2>Categories</h2><span>Pick a lane, stay updated</span></div>
+      <div class="cats">
+        <div class="cat"><i>&#129302;</i><b>AI</b><span>Models, tools &amp; research</span></div>
+        <div class="cat"><i>&#128737;</i><b>Cybersecurity</b><span>Breaches, fixes &amp; safety</span></div>
+        <div class="cat"><i>&#128241;</i><b>Gadgets</b><span>Phones, laptops &amp; wearables</span></div>
+        <div class="cat"><i>&#128640;</i><b>Startups</b><span>Funding, launches &amp; founders</span></div>
+        <div class="cat"><i>&#128300;</i><b>Science</b><span>Space, quantum &amp; discovery</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap split">
+      <div class="panel">
+        <h2>About Tech Sutra</h2>
+        <p><b>Tech Sutra</b> is a daily tech news page for everyone — students, builders and the simply curious. Every day we pick the stories that actually matter and explain them in simple, plain English.</p>
+        <p>No hype, no jargon, no 40-paragraph press releases. Just what happened, why it matters, and what to watch next — across AI, cybersecurity, gadgets, startups and science.</p>
+        <p>Follow Tech Sutra on LinkedIn for the daily dose.</p>
+      </div>
+      <div class="panel" id="newsletter">
+        <h2>Daily in your inbox</h2>
+        <p>One short email every morning with the day&rsquo;s top tech stories. Free, forever. No spam.</p>
+        <form class="news-form" onsubmit="event.preventDefault();document.getElementById('news-ok').style.display='block';this.reset();">
+          <input type="email" placeholder="Your email address" required aria-label="Email address">
+          <button type="submit">Subscribe</button>
+        </form>
+        <p class="news-ok" id="news-ok">&#10003; You&rsquo;re on the list. See you tomorrow morning.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <b>Tech Sutra</b> &mdash; Tech news, decoded daily.<br>
+      &copy; 2026 Tech Sutra. All rights reserved.
+    </div>
+    <div>
+      Follow us: <a href="https://www.linkedin.com/" target="_blank" rel="noopener">Tech Sutra on LinkedIn</a><br>
+      Stories are summarised from the linked sources.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
