@@ -69,6 +69,35 @@ section{padding:56px 0}
 .chip:hover{border-color:var(--accent)}
 .chip.active{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#06121f;border-color:transparent}
 .empty{display:none;text-align:center;color:var(--muted);padding:32px 0;font-size:16px}
+/* FEATURE + TRENDING */
+.feature{background:linear-gradient(135deg,#0d1b33,#141031);border:1px solid #2b3f6b;border-radius:20px;padding:30px 32px;margin-bottom:22px}
+.feature .kicker{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
+.feature h2{font-size:28px;line-height:1.25;margin:10px 0 12px}
+.feature p{color:var(--muted);font-size:15px;max-width:760px}
+.beats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.beat{background:rgba(7,11,22,.55);border:1px solid var(--line);border-radius:14px;padding:16px}
+.beat b{display:block;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.beat span{font-size:14px;line-height:1.5}
+.beat a{color:var(--accent);font-weight:600}
+.trend{margin-bottom:8px}
+.trend ol{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.trend li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px}
+.trend li b{color:var(--accent);margin-right:8px}
+.trend li a:hover{color:var(--accent)}
+/* EXPLAINED */
+.explain details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:16px}
+.explain summary{cursor:pointer;font-size:19px;font-weight:700;line-height:1.35;list-style:none}
+.explain summary::-webkit-details-marker{display:none}
+.explain summary:after{content:" +";color:var(--accent)}
+.explain details[open ] summary:after{content:" −"}
+.explain .lede{color:var(--muted);font-size:15px;margin-top:8px}
+.explain details p{color:var(--muted);font-size:15px;margin-top:12px}
+.explain details p b{color:var(--text)}
+.explain .key{background:rgba(34,211,238,.08);border-left:3px solid var(--accent);padding:12px 16px;border-radius:0 10px 10px 0;margin-top:14px;font-size:15px}
+@media(max-width:720px){
+  .beats{grid-template-columns:1fr}
+  .trend ol{grid-template-columns:1fr}
+}
 /* ABOUT + NEWSLETTER */
 .split{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
@@ -101,6 +130,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px;color:var(--muted);f
     </a>
     <nav class="nav-links">
       <a href="#stories">Top Stories</a>
+      <a href="#explained">Explained</a>
       <a href="#categories">Categories</a>
       <a href="#about">About</a>
     </nav>
@@ -111,13 +141,37 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px;color:var(--muted);f
 <main>
   <section class="hero">
     <div class="wrap">
-      <span class="date">Monday, 7 December 2026</span>
+      <span class="date">Wednesday, 9 December 2026</span>
       <h1>Tech news, <span>decoded daily.</span></h1>
       <p>AI, cybersecurity, gadgets, startups and science — the biggest technology stories of the day, explained in simple language. No jargon, no noise.</p>
       <div class="hero-stats">
         <div class="stat"><b>5</b><span>Categories</span></div>
+        <div class="stat"><b>3</b><span>Explainers</span></div>
         <div class="stat"><b>Daily</b><span>New stories</span></div>
-        <div class="stat"><b>Simple</b><span>Plain English</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="feature">
+        <span class="kicker">Story of the week</span>
+        <h2>The week encryption became the story</h2>
+        <p>Three stories, one arc. AI models found weaknesses in the maths behind internet encryption — and within days, the industry answered: Microsoft asked for mandatory safety testing, and Anthropic wrote a ban on crypto-breaking research into Claude&rsquo;s rules.</p>
+        <div class="beats">
+          <div class="beat"><b>5 Dec &middot; The finding</b><span>Anthropic and OpenAI confirm their unreleased models found weaknesses in the cryptography protecting the internet. Both pull post-quantum migration forward to early 2027. <a href="https://strikeforcenewshq.substack.com/p/afterburner-daily-tech-and-ai-briefing-0a1" target="_blank" rel="noopener">Read &rarr;</a></span></div>
+          <div class="beat"><b>8 Dec &middot; The demand</b><span>Microsoft&rsquo;s white paper &ldquo;AI Safety Can&rsquo;t Wait&rdquo; calls for mandatory government safety testing before frontier models launch. <a href="https://www.linkedin.com/feed/update/urn:li:activity:7536330253259091968/" target="_blank" rel="noopener">Read &rarr;</a></span></div>
+          <div class="beat"><b>8 Dec &middot; The ban</b><span>Anthropic updates Claude&rsquo;s usage policy: no developing new ways to break widely used cryptography. Safeguards live on Opus 5.5, Fable 5.2 and Mythos 5.2. <a href="https://www.computerworld.com/article/4258157/anthropic-updates-usage-policy-to-ban-breaking-of-cryptography.html" target="_blank" rel="noopener">Read &rarr;</a></span></div>
+        </div>
+      </div>
+      <div class="trend">
+        <div class="sec-head"><h2>Trending this week</h2><span>Most-read stories</span></div>
+        <ol>
+          <li><b>1</b><a href="https://www.linkedin.com/feed/update/urn:li:activity:7536330253259091968/" target="_blank" rel="noopener">No test, no launch: Microsoft wants safety checks for frontier AI</a></li>
+          <li><b>2</b><a href="https://strikeforcenewshq.substack.com/p/afterburner-daily-tech-and-ai-briefing-0a1" target="_blank" rel="noopener">The internet&rsquo;s locks just got a deadline</a></li>
+          <li><b>3</b><a href="https://www.computerworld.com/article/4258157/anthropic-updates-usage-policy-to-ban-breaking-of-cryptography.html" target="_blank" rel="noopener">Anthropic bans Claude from breaking encryption</a></li>
+          <li><b>4</b><a href="https://www.linkedin.com/posts/technews-nvidia-ai-share-7535585321778937856-rWcC/" target="_blank" rel="noopener">Nvidia delays its filing for the first time in 20 years</a></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -126,7 +180,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px;color:var(--muted);f
     <div class="wrap">
       <div class="sec-head">
         <h2>Today&rsquo;s Top Stories</h2>
-        <span>Updated 7 December 2026 &middot; Sources linked on every story</span>
+        <span>Updated 9 December 2026 &middot; Sources linked on every story</span>
       </div>
       <div class="filter-bar" id="filter-bar">
         <button class="chip active" type="button" data-filter="all">All stories</button>
@@ -220,6 +274,40 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px;color:var(--muted);f
     </div>
   </section>
 
+  <section id="explained" class="explain">
+    <div class="wrap">
+      <div class="sec-head"><h2>Science, Explained</h2><span>Big ideas, in plain English — tap to read</span></div>
+
+      <details>
+        <summary>Post-quantum cryptography, explained</summary>
+        <p class="lede">The internet&rsquo;s locks are maths problems. AI just showed it can pick at them — so the locks are being replaced.</p>
+        <p><b>What it is:</b> post-quantum cryptography (PQC) is a new set of encryption methods designed to stay safe even against quantum computers — and against very capable AI. Today&rsquo;s internet encryption (RSA and elliptic-curve cryptography) relies on maths problems that are hard for ordinary computers: factoring huge numbers, or solving the elliptic-curve discrete logarithm problem.</p>
+        <p><b>What happened:</b> on 5 December, Anthropic and OpenAI confirmed that their unreleased AI models found weaknesses in the maths behind some internet encryption. Anthropic found the flaw in October 2026, OpenAI replicated it in November. The New York Times reported it involves a weaker variant of elliptic-curve cryptography — neither company has confirmed that detail. Both companies say there is no immediate threat to the public, and NIST&rsquo;s post-quantum standards are not affected.</p>
+        <p><b>Why it matters:</b> both companies pulled their move to post-quantum cryptography forward to the first half of 2027. Microsoft then called for mandatory safety testing of frontier AI models, and Anthropic banned crypto-breaking research in Claude&rsquo;s usage policy. The deadline moved because the threat moved from theory to something AI can already do in a lab.</p>
+        <p class="key"><b>Key point:</b> your passwords and bank logins are not broken today — but the locks need replacing before the tools that pick them get any better.</p>
+      </details>
+
+      <details>
+        <summary>How encryption actually works</summary>
+        <p class="lede">Encryption scrambles a message with a key. Only the key unscrambles it. The safety comes from maths, not secrecy.</p>
+        <p><b>Two kinds:</b> symmetric encryption uses the same key to lock and unlock (fast — used for your actual data). Asymmetric encryption uses a pair: a public key anyone can use to lock a message, and a private key only you hold to unlock it (used to exchange keys and to sign things).</p>
+        <p><b>Why it is safe:</b> security rests on problems that are easy one way and hard the other. Multiplying two huge prime numbers is easy; factoring the answer back into those primes is enormously hard. The same idea holds for elliptic curves. &ldquo;Breaking&rdquo; encryption means finding a shortcut through that hard problem.</p>
+        <p><b>What AI changes:</b> AI models are getting good at mathematical discovery — in the lab, they found a weakness in an elliptic-curve variant. That does not break today&rsquo;s encryption, but it shows the hard problems may not stay hard forever. Post-quantum cryptography replaces them with problems believed hard even for quantum computers.</p>
+        <p class="key"><b>Key point:</b> encryption is a bet that a maths problem stays hard. PQC is the plan for when that bet starts to look shaky.</p>
+      </details>
+
+      <details>
+        <summary>AI safety testing, explained</summary>
+        <p class="lede">Before the most powerful AI models ship, someone has to try to break them — on purpose, in a lab, before the public finds out.</p>
+        <p><b>What it is:</b> safety testing (also called evaluation, or red-teaming) means independent experts probing a frontier model — the most capable AI systems — trying to make it do dangerous things, checking for hidden capabilities, and verifying its safeguards actually hold.</p>
+        <p><b>What Microsoft proposed:</b> in its 8 December white paper &ldquo;AI Safety Can&rsquo;t Wait&rdquo;, Microsoft asked for government testing before frontier models are released, with the power to delay a launch; legal limits on the most dangerous capabilities, including AI built to break encryption; identity checks for buyers of large-scale AI compute; and 72-hour reporting of serious AI incidents.</p>
+        <p><b>What Anthropic did:</b> the same day, it wrote a ban into Claude&rsquo;s usage policy — no developing new ways to break widely used cryptography. The safeguards are live on Claude Opus 5.5, Fable 5.2 and Mythos 5.2, flagged as &ldquo;cryptanalysis&rdquo;, and expected to affect under 0.006% of Opus sessions. They apply to every user, including vetted security researchers.</p>
+        <p class="key"><b>Key point:</b> testing does not slow AI down for its own sake — it is the difference between finding a flaw in the lab and finding it in the wild.</p>
+      </details>
+
+    </div>
+  </section>
+
   <section id="categories">
     <div class="wrap">
       <div class="sec-head"><h2>Categories</h2><span>Pick a lane, stay updated</span></div>
@@ -228,7 +316,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px;color:var(--muted);f
         <button class="cat" type="button" data-filter="cyber"><i>&#128737;</i><b>Cybersecurity</b><span>Breaches, fixes &amp; safety</span></button>
         <button class="cat" type="button" data-filter="gadgets"><i>&#128241;</i><b>Gadgets</b><span>Phones, laptops &amp; wearables</span></button>
         <button class="cat" type="button" data-filter="startups"><i>&#128640;</i><b>Startups</b><span>Funding, launches &amp; founders</span></button>
-        <button class="cat" type="button" data-filter="science"><i>&#128300;</i><b>Science</b><span>Space, quantum &amp; discovery</span></button>
+        <a class="cat" href="#explained"><i>&#128300;</i><b>Science</b><span>Space, quantum &amp; discovery</span></a>
       </div>
     </div>
   </section>
