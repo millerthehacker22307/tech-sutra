@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tech-sutra-gilt.vercel.app/sitemap.xml
